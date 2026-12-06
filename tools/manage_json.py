@@ -79,3 +79,33 @@ def add_data(name):
 
 
     validate_data(name)
+
+def remove_data(name):
+    data_name = name.capitalize()
+    path = f"data/{data_name}.json"
+    key = name.lower()
+
+    with open(path, "r") as file:
+        data = json.load(file)
+
+    while True:
+        try:
+            input_id = int(input("Wpisz ID który chcesz usunąć: "))
+        except ValueError:
+            print("Nieprawidłowe ID")
+            continue
+
+        new_json = []
+        for x in data[key]:
+            if x["id"] != input_id:
+                new_json.append(x) 
+
+        if len(new_json) < len(data[key]):
+            data[key] = new_json
+            with open(path, "w") as file:
+                json.dump(data, file, indent=2)
+            print(f"Dane o ID ({input_id}) zostały usunięte.")
+            break  
+        else:
+            print("Brak podanego ID. Spróbuj ponownie.")
+            
