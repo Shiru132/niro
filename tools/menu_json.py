@@ -29,7 +29,6 @@ def main():
         elif choice == "2":
             user_pick("Items")
         elif choice == "3":
-            validate_monsters()
             user_pick("Monsters")
         elif choice == "4":
             print("Adios!")
@@ -55,6 +54,7 @@ def user_pick(name):
         elif choice == "4":
             menu2(name)
         elif choice == "5":
+            remove_data(name)
             menu2(name)
         elif choice == "6":
             menu()
