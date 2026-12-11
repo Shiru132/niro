@@ -67,7 +67,6 @@ int main()
     ItemId itemid4(9999);
     IdGenerator &generator = IdGenerator::getInstance();
     InstanceId instanceId(generator.generateInstanceId());
-    ItemInstance itemInstanceConstructor();
     Inventory inventory;
 
     const auto &it = itemRegistry.getItemDefiniton(itemid);

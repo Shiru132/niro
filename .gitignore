@@ -7,7 +7,7 @@ compile_commands.json
 CMakeFiles/
 CMakeCache.txt
 
-# Executables
+# Executables and binaries
 *.exe
 *.o
 *.obj
@@ -17,20 +17,39 @@ CMakeCache.txt
 *.so
 *.pdb
 *.ilk
-# Visual Studio Code
-.vscode/
+
+# IDE
 .vs/
 .idea/
 .cache/
+.clangd/
 
-# Others
+# VS Code - local settings only
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+
+# Environment and logs
 *.zip
 .env
+.env.*
+!.env.example
 *.local
 config.local.*
 *.log
+
+# Coverage and profiling
+*.gcda
+*.gcno
+*.profraw
+*.profdata
+
+# OS
 Thumbs.db
 .DS_Store
 
+# Python
 __pycache__/
 *.py[cod]

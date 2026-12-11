@@ -1,0 +1,29 @@
+BasedOnStyle: LLVM
+
+Language: Cpp
+Standard: c++17
+
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+
+BreakBeforeBraces: Allman
+
+AllowShortBlocksOnASingleLine: Never
+AllowShortFunctionsOnASingleLine: None
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+
+PointerAlignment: Left
+ReferenceAlignment: Left
+
+ColumnLimit: 120
+
+SortIncludes: true
+IncludeBlocks: Regroup
+
+SpaceAfterCStyleCast: false
+SpacesInParentheses: false
+
+NamespaceIndentation: None
+AccessModifierOffset: -4

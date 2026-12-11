@@ -1,0 +1,37 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "type": "cppbuild",
+            "label": "Build RPG",
+            "command": "C:\\mingw64\\bin\\g++.exe",
+            "args": [
+                "-fdiagnostics-color=always",
+                "-g",
+                "${workspaceFolder}\\main.cpp",
+                "${workspaceFolder}\\src\\Character.cpp",
+                "${workspaceFolder}\\src\\Monster.cpp",
+                "${workspaceFolder}\\src\\MonsterDatabase.cpp",
+                "${workspaceFolder}\\src\\Warrior.cpp",
+                "${workspaceFolder}\\src\\Mage.cpp",
+                "${workspaceFolder}\\src\\Archer.cpp",
+                "${workspaceFolder}\\src\\CombatSystem.cpp",
+                "${workspaceFolder}\\src\\Items.cpp",
+                "-I",
+                "${workspaceFolder}\\include",
+                "-o",
+                "${workspaceFolder}\\main.exe"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        }
+    ]
+}
