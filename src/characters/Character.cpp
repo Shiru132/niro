@@ -1,0 +1,25 @@
+#include "characters/Character.h"
+#include "core/Stats.h"
+#include <stdexcept>
+
+Character::Character(CharacterId characterId, const ClassDefinition& classDefinition, const std::string& name)
+        : characterId(characterId),
+          classId(classDefinition.getClassId()),
+          classDefinition(classDefinition),
+          name(name),
+          stats(classDefinition.getStatsForLevel(1)),
+          actualHp(stats.maxHp),
+          actualMana(stats.maxMana){
+            if (characterId.getCharacterId()<0) {
+                throw std::invalid_argument("Niepoprawne characterId");
+            }
+            if(classId.getClassId()<0 ||classId.getClassId()>3){
+                throw std::invalid_argument("Niepoprawne classId");
+            }
+            if (name.empty()){
+                throw std::invalid_argument("Pole nicku nie może być puste");
+            }
+            if (stats.Damage<0||stats.Defense<0||stats.maxHp<1||stats.maxMana<0) {
+            throw std::invalid_argument("Nieprawidlowe statystyki");
+            }
+        };

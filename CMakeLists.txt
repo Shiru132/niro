@@ -38,6 +38,8 @@ add_library(NiroCore
     src/classes/ClassDefinition.cpp
     src/classes/ClassLoader.cpp
     src/classes/ClassRegistry.cpp
+    src/characters/Character.cpp
+    src/characters/ExpCalculator.cpp
 )
 
 target_include_directories(NiroCore PUBLIC include)
@@ -49,7 +51,7 @@ target_link_libraries(NiroCore
 
 # Main application
 add_executable(Niro
-    src/classes/StatsCalculator.cpp
+    main.cpp
 )
 
 target_link_libraries(Niro
@@ -67,6 +69,7 @@ add_executable(NiroTests
     tests/classes/ClassDefinitionTest.cpp
     tests/classes/ClassLoaderTest.cpp
     tests/classes/ClassRegistryTest.cpp
+    tests/characters/CharacterTests.cpp
 )
 
 target_link_libraries(NiroTests
@@ -91,4 +94,11 @@ endif()
 enable_testing()
 
 include(GoogleTest)
-gtest_discover_tests(NiroTests)
+gtest_discover_tests(NiroTests WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}")
+
+add_custom_target(run_tests ALL
+    COMMAND "${CMAKE_CTEST_COMMAND}" --output-on-failure
+    DEPENDS NiroTests
+    WORKING_DIRECTORY "${CMAKE_BINARY_DIR}"
+    USES_TERMINAL
+)
