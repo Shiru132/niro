@@ -10,7 +10,7 @@ A simple text-based RPG in C++17. I'm making it to learn C++, OOP and how to put
 
 ### Polski
 
-Przebudowuję cały projekt na osobne moduły (`Core`, `Items`, `Inventory`, `Characters`, `Combat`, `Game`, `Database`), bo w starej wersji wszystko było trochę wrzucone do jednego worka. Stary kod (klasy `Warrior`, `Mage`, `Archer`, walka, potwory, wstępny system przedmiotów i ekwipunku) dalej jest w repo i przenoszę go po kawałku, więc część plików leży jeszcze w starych miejscach. Puste pliki w nowych folderach to tylko szkielet, który dopiero zapełniam.
+Przebudowuję cały projekt na osobne moduły (`Core`, `Items`, `Inventory`, `Characters`, `Combat`, `Game`, `Database`), bo w starej wersji wszystko było trochę wrzucone do jednego worka. Puste pliki w nowych folderach to tylko szkielet, który dopiero zapełniam.
 
 Co chcę osiągnąć:
 
@@ -22,7 +22,7 @@ Co chcę osiągnąć:
 
 ### English
 
-I'm splitting the whole project into separate modules (`Core`, `Items`, `Inventory`, `Characters`, `Combat`, `Game`, `Database`), because in the old version everything was kind of thrown into one pile. The old code (`Warrior`, `Mage` and `Archer` classes, combat, monsters, an early items and inventory system) is still in the repo and I'm moving it over piece by piece, so some files are still in their old places. The empty files in the new folders are just a skeleton that I'm slowly filling in.
+I'm splitting the whole project into separate modules (`Core`, `Items`, `Inventory`, `Characters`, `Combat`, `Game`, `Database`), because in the old version everything was kind of thrown into one pile. The empty files in the new folders are just a skeleton that I'm slowly filling in.
 
 What I'm aiming for:
 
