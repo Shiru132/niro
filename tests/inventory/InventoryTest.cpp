@@ -7,7 +7,7 @@
 #include "core/Types.h"
 #include <string>
 
-TEST(InvnetoryTest, TakeItemTest)
+TEST(InventoryTest, TakeItemTest)
 {
     std::string path = "data/Items.json";
     ItemLoader itemLoader;

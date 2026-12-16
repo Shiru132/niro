@@ -1,65 +1,70 @@
 #include <gtest/gtest.h>
+
 #include <stdexcept>
+#include <string>
+
 #include "characters/Character.h"
+#include "classes/ClassDefinition.h"
+// arrange // act //assert/
+class CharacterTest : public ::testing::Test
+{
+protected:
+    //arrange
+    CharacterId characterId{1};
+    ClassId classId{1};
+    const std::string name{"Testowa"};
+    const Stats baseStats{100, 50, 20, 10};
+    const Stats statGrowth{10, 5, 4, 2};
+    const ClassDefinition classDefinition{
+        classId, "Warrior", "A test class.", baseStats, statGrowth};
+};
 
+TEST_F(CharacterTest, KeepsIdentityAndStartsWithBaseStats)
+{
+    // act
+    Character character(characterId, classDefinition, name);
 
-TEST(CharacterTest, ValidationTest){
-    
-CharacterId characterId(1);
-ClassId classId (1);
-std::string name = "Testowa";
-std::string nameThrow;
-Stats baseStats{100, 50, 20, 10};
-Stats statGrowth{10, 5, 4, 2};
-ClassDefinition classDefinition(classId, "Warrior", "A test class.", baseStats, statGrowth);
-
-
-Character character(characterId,classDefinition, name);
-Character characterThrow(characterId,classDefinition, name);
-character.getCharacterId();
-character.getClassId();
-character.getName();
-ASSERT_EQ(character.getCharacterId(), characterId);
-ASSERT_EQ(character.getClassId(), classId);
-ASSERT_EQ(character.getName(), name);
-ASSERT_THROW(Character characterThrow(characterId,classDefinition, nameThrow);, std::invalid_argument);
-
+    // assert
+    EXPECT_EQ(character.getCharacterId(), characterId);
+    EXPECT_EQ(character.getClassId(), classId);
+    EXPECT_EQ(character.getName(), name);
+    EXPECT_EQ(character.getLvl(), 1);
+    EXPECT_EQ(character.getStats(), baseStats);
 }
-TEST(CharacterTest, LvlUpTest){
-    
-CharacterId characterId(1);
-ClassId classId (1);
-std::string name = "Testowa";
-Stats baseStats{100, 50, 20, 10};
-Stats statGrowth{10, 5, 4, 2};
-ClassDefinition classDefinition(classId, "Warrior", "A test class.", baseStats, statGrowth);
 
+TEST_F(CharacterTest, RejectsEmptyName)
+{
+  
+    const std::string emptyName;
 
-
-Character character(characterId,classDefinition, name);
-
-character.addExperience(5000);
-ASSERT_EQ(character.getLvl(), 7);
-ASSERT_EQ(character.getExperience(), 5000);
-
+  
+    EXPECT_THROW(
+        Character characterWithEmptyName(characterId, classDefinition, emptyName),
+        std::invalid_argument);
 }
-TEST(CharacterTest, StatsTest){
+
+TEST_F(CharacterTest, LevelsUpAfterReceivingExperience)
+{
+  
+    Character character(characterId, classDefinition, name);
+
     
-CharacterId characterId(1);
-ClassId classId (1);
-std::string name = "Testowa";
-Stats baseStats{100, 50, 20, 10};
-Stats statGrowth{10, 5, 4, 2};
-ClassDefinition classDefinition(classId, "Warrior", "A test class.", baseStats, statGrowth);
+    character.addExperience(5000);
+
+  
+    EXPECT_EQ(character.getLvl(), 7);
+    EXPECT_EQ(character.getExperience(), 5000);
+}
+
+TEST_F(CharacterTest, RecalculatesStatsAfterLevelUp)
+{
+ 
+    Character character(characterId, classDefinition, name);
+
+    
+    character.addExperience(5000);
 
 
-
-Character character(characterId,classDefinition, name);
-character.getClassId();
-character.getName();
-ASSERT_EQ(character.getStats().maxHp, baseStats.maxHp);
-character.addExperience(5000);
-
-ASSERT_EQ(character.getStats().maxHp, baseStats.maxHp+(statGrowth.maxHp*(character.getLvl()-1)));
-
+    const Stats expectedStats = classDefinition.getStatsForLevel(character.getLvl());
+    EXPECT_EQ(character.getStats(), expectedStats);
 }

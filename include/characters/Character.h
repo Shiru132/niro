@@ -24,6 +24,7 @@ private:
     void levelUp()
     {
         lvl++;
+        //do poprawy bo nadpisuje po lvlu staty z eq
         stats = classDefinition.getStatsForLevel(lvl);
     }
 
@@ -37,7 +38,7 @@ public:
     //         actualHp == stats.maxHp;
     //     }
     // }
-
+    void recalculateStatsEQ(const Stats& equipmentBonus, bool resultEQ);
     CharacterId getCharacterId() const
     {
         return characterId;

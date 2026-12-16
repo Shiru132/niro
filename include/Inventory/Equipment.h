@@ -1,7 +1,10 @@
 #pragma once
-#include "items/ItemInstance.h"
 #include "Inventory.h"
+#include "characters/Character.h"
+#include "items/ItemInstance.h"
+
 #include <array>
+
 enum class EquipmentSlot
 {
     Weapon,
@@ -19,8 +22,12 @@ private:
 
 public:
     bool canEquip(ItemType itemType, EquipmentSlot equipmentSlot);
-    bool equipItem(std::unique_ptr<ItemInstance> &&item, ItemRegistry &itemRegistry);
-    bool unequipItem(EquipmentSlot &equipmentSlot, Inventory &inventory, ItemRegistry &itemRegistry);
-    const std::vector<std::unique_ptr<ItemInstance>> &getEquipment() const { return equipment; }
+    bool equipItem(std::unique_ptr<ItemInstance>&& item, ItemRegistry& itemRegistry, Character& character);
+    bool unequipItem(EquipmentSlot& equipmentSlot, Inventory& inventory, ItemRegistry& itemRegistry,
+                     Character& character);
+    const std::vector<std::unique_ptr<ItemInstance>>& getEquipment() const
+    {
+        return equipment;
+    }
     bool isValidSlot(EquipmentSlot equipmentSlot) const;
 };

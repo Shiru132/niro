@@ -40,5 +40,5 @@ ClassDefinition::ClassDefinition(ClassId classId, const std::string& name, const
 }
 Stats ClassDefinition::getStatsForLevel(int level) const
 {
-    return StatsCalculator::calculateForLevel(baseStats, statGrowth, level);
+    return calculateForLevel(baseStats, statGrowth, level);
 }

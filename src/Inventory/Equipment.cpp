@@ -1,5 +1,9 @@
 #include "inventory/Equipment.h"
 
+#include "characters/Character.h"
+#include "classes/StatsCalculator.h"
+#include "inventory/EquipResult.h"
+
 bool Equipment::isValidSlot(EquipmentSlot equipmentSlot) const
 {
     const auto index = static_cast<std::size_t>(equipmentSlot);
@@ -9,16 +13,24 @@ bool Equipment::canEquip(ItemType itemType, EquipmentSlot equipmentSlot)
 {
 
     if (itemType == ItemType::Weapon && equipmentSlot == EquipmentSlot::Weapon)
+    {
         return true;
+    }
     if (itemType == ItemType::Shield && equipmentSlot == EquipmentSlot::Shield)
+    {
         return true;
+    }
     if (itemType == ItemType::Armor && equipmentSlot == EquipmentSlot::Armor)
+    {
         return true;
+    }
     if (itemType == ItemType::Helmet && equipmentSlot == EquipmentSlot::Helmet)
+    {
         return true;
+    }
     return false;
 };
-bool Equipment::equipItem(std::unique_ptr<ItemInstance> &&item, ItemRegistry &itemRegistry)
+bool Equipment::equipItem(std::unique_ptr<ItemInstance>&& item, ItemRegistry& itemRegistry, Character& character)
 {
     if (!item)
     {
@@ -49,19 +61,24 @@ bool Equipment::equipItem(std::unique_ptr<ItemInstance> &&item, ItemRegistry &it
         if (!slotOccupied[index])
         {
 
-                        // push back bo w nim musi być już gotowy obiekt a jak jakimś cudem nie będzie go to cos poszło nie tak
+            // push back bo w nim musi być już gotowy obiekt a jak jakimś cudem nie będzie go to cos poszło nie tak
+            auto statsTEST = equipmentResult(item, itemRegistry);
             equipment.push_back(std::move(item));
             slotOccupied[index] = true; // zmiana statusu na zajęty
+
+            character.recalculateStatsEQ(statsTEST, true);
             return true;
         }
     }
     return false;
 };
-bool Equipment::unequipItem(EquipmentSlot &equipmentSlot, Inventory &inventory, ItemRegistry &itemRegistry)
+bool Equipment::unequipItem(EquipmentSlot& equipmentSlot, Inventory& inventory, ItemRegistry& itemRegistry,
+                            Character& character)
 {
     if (!isValidSlot(equipmentSlot))
+    {
         return false;
-
+    }
     size_t index = static_cast<size_t>(equipmentSlot);
     if (!slotOccupied[index])
     {
@@ -72,12 +89,15 @@ bool Equipment::unequipItem(EquipmentSlot &equipmentSlot, Inventory &inventory, 
         auto type = itemRegistry.getItemDefiniton((*it)->getItemId()).getItemType();
         if (canEquip(type, equipmentSlot))
         {
+            auto statsTEST = equipmentResult(*it, itemRegistry);
             if (!inventory.addItem(std::move(*it), itemRegistry))
             {
                 return false;
             }
             slotOccupied[index] = false;
-
+            
+            
+            character.recalculateStatsEQ(statsTEST, false);
             equipment.erase(it);
             return true;
         };

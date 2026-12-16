@@ -70,6 +70,7 @@ add_executable(NiroTests
     tests/classes/ClassLoaderTest.cpp
     tests/classes/ClassRegistryTest.cpp
     tests/characters/CharacterTests.cpp
+    tests/inventory/EquipmentTest.cpp
 )
 
 target_link_libraries(NiroTests

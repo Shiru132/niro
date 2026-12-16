@@ -4,10 +4,7 @@
 
 #include <stdexcept>
 
-class StatsCalculator
-{
-public:
-    static Stats calculateForLevel(const Stats& baseStats, const Stats& statGrowth, int level)
+ inline Stats calculateForLevel(const Stats& baseStats, const Stats& statGrowth, int level)
     {
         if (level <= 0)
         {
@@ -15,5 +12,4 @@ public:
         }
 
         return baseStats + statGrowth * (level - 1);
-    }
-};
+    };
