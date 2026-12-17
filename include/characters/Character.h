@@ -31,13 +31,7 @@ private:
 public:
     Character(CharacterId characterId, const ClassDefinition& classDefinition, const std::string& name);
 
-    // void checkIfMaxHp()
-    // {
-    //     if (actualHp > stats.maxHp)
-    //     {
-    //         actualHp == stats.maxHp;
-    //     }
-    // }
+    
     void recalculateStatsEQ(const Stats& equipmentBonus, bool resultEQ);
     CharacterId getCharacterId() const
     {
