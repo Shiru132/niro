@@ -40,6 +40,9 @@ add_library(NiroCore
     src/classes/ClassRegistry.cpp
     src/characters/Character.cpp
     src/characters/ExpCalculator.cpp
+    src/combat/Monster.cpp
+    src/combat/MonsterLoader.cpp
+    src/combat/MonsterRegistry.cpp
 )
 
 target_include_directories(NiroCore PUBLIC include)
@@ -71,6 +74,7 @@ add_executable(NiroTests
     tests/classes/ClassRegistryTest.cpp
     tests/characters/CharacterTests.cpp
     tests/inventory/EquipmentTest.cpp
+   
 )
 
 target_link_libraries(NiroTests

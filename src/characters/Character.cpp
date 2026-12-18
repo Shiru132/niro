@@ -1,8 +1,11 @@
 #include "characters/Character.h"
-
+#include "classes/ClassDefinition.h"
 #include "core/Stats.h"
 
 #include <stdexcept>
+ std::string path = "data/Experience.json";
+ExperienceChecker experienceChecker;
+std::map<int, int> requiredExp = experienceChecker.loadFromFileExp(path);
 
 
 Character::Character(CharacterId characterId, const ClassDefinition& classDefinition, const std::string& name)
@@ -13,7 +16,7 @@ Character::Character(CharacterId characterId, const ClassDefinition& classDefini
     {
         throw std::invalid_argument("Niepoprawne characterId");
     }
-    if (classId.getClassId() < 0 || classId.getClassId() > 3)
+    if (classId.getClassId() < 0 || classId.getClassId() > 7)
     {
         throw std::invalid_argument("Niepoprawne classId");
     }
@@ -26,6 +29,12 @@ Character::Character(CharacterId characterId, const ClassDefinition& classDefini
         throw std::invalid_argument("Nieprawidlowe statystyki");
     }
 };
+void Character::lvlUpChecker(){
+        while ((lvl < Maxlvl) && experience >= requiredExp[lvl + 1])
+        {
+            levelUp();
+        }
+    }
 
 void Character::recalculateStatsEQ(const Stats &equipmentBonus, bool resultEQ){
     if (resultEQ){

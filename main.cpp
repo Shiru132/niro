@@ -97,6 +97,7 @@ int main()
     std::cout << "name: " << warriorClass.getName() << std::endl;
     std::cout << "statgrowth: " << warriorClass.getStatGrowth().maxHp << std::endl;
     std::cout << "Staty na wyzszym lvlu: "<< statsLevel10.maxHp<<std::endl;
+   
 
     return 0;
 }

@@ -6,7 +6,8 @@
 #include <stdexcept>
 #include <vector>
 
-std::vector<std::string> classes = {"Warrior", "Mage", "Archer", "Assassin","Paladin", "Necromancer", "Druid"};
+
+std::vector<std::string> classes = {"Warrior", "Mage", "Archer", "Assassin", "Paladin", "Necromancer", "Druid"};
 // funkcja w anonimowym namespace (widac ją tylko w tym .cpp)
 namespace
 {

@@ -1,5 +1,5 @@
 #pragma once
-#include "core/Types.h"
+#include "Core/Types.h"
 
 class ItemInstance
 {

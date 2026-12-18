@@ -1,8 +1,11 @@
 #pragma once
 #include "../core/Stats.h"
 #include "../core/Types.h"
-#include "classes/ClassDefinition.h"
 #include "ExpCalculator.h"
+#include "classes/ClassDefinition.h"
+
+
+
 
 class Character
 {
@@ -10,9 +13,6 @@ private:
     CharacterId characterId;
     ClassId classId;
     ClassDefinition classDefinition;
-    std::string path = "data/Experience.json";
-    ExperienceChecker experienceChecker;
-    std::map<int, int> requiredExp = experienceChecker.loadFromFileExp(path);
 
     std::string name;
     int experience = 0;
@@ -25,13 +25,12 @@ private:
     {
         lvl++;
 
-        stats = stats + classDefinition.getStatsForLevel(lvl) - classDefinition.getStatsForLevel(lvl-1);
+        stats = stats + classDefinition.getStatsForLevel(lvl) - classDefinition.getStatsForLevel(lvl - 1);
     }
 
 public:
     Character(CharacterId characterId, const ClassDefinition& classDefinition, const std::string& name);
 
-    
     void recalculateStatsEQ(const Stats& equipmentBonus, bool resultEQ);
     CharacterId getCharacterId() const
     {
@@ -74,11 +73,6 @@ public:
         this->experience += experience;
         lvlUpChecker();
     }
-    void lvlUpChecker()
-    {
-        while ((lvl < Maxlvl) && experience >= requiredExp[lvl + 1])
-        {
-            levelUp();
-        }
-    }
+    void lvlUpChecker();
+    
 };

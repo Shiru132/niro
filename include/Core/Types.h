@@ -153,6 +153,15 @@ public:
         return monsterId != other.monsterId;
     }
 };
+struct MonsterIdHash
+{
+    std::size_t operator()(const MonsterId &monsterId) const
+    {
+        std::hash<int> hasher;
+        std::size_t hashResult = hasher(monsterId.getMonsterId());
+        return hashResult;
+    }
+};
 enum class CharacterClass
 {
     Warrior,

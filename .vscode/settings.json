@@ -38,6 +38,9 @@
   "C_Cpp_Runner.compilerArgs": [],
   "C_Cpp_Runner.linkerArgs": [],
   "C_Cpp_Runner.includePaths": [],
+  "C_Cpp.default.includePath": [
+    "${workspaceFolder}/include"
+  ],
   "C_Cpp_Runner.includeSearch": [
     "*",
     "**/*"
