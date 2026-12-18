@@ -158,4 +158,7 @@ enum class CharacterClass
     Warrior,
     Mage,
     Archer,
+    test4,
+    test5,
+    test6
 };

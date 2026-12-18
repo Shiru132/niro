@@ -1,4 +1,5 @@
 #include <gtest/gtest.h>
+#include <stdexcept>
 #include "core/Stats.h"
 #include "classes/ClassDefinition.h"
 #include "classes/ClassLoader.h"
@@ -33,7 +34,7 @@ TEST(ClassDefinitionTest, RejectsInvalidDataTest){
     ClassId classid(1);
     ClassId classid2(2);
     ClassId classid3(3);
-    ClassId classid4(4);
+    ClassId classid4(8);
     Stats testBaseStats{0,20,30,40};
     Stats testGrowthStats{10,-20,30,40};
     
@@ -43,7 +44,7 @@ TEST(ClassDefinitionTest, RejectsInvalidDataTest){
     // Stats statsTestlvl10{330,57,56,33};
     EXPECT_THROW(ClassDefinition classDefinitonTest(classid4,"Warrior","opis",
     classRegistry.getClassDefinition(classid).getBaseStats()
-    ,classRegistry.getClassDefinition(classid).getStatGrowth()), std::invalid_argument);
+    ,classRegistry.getClassDefinition(classid).getStatGrowth()), std::out_of_range);
     EXPECT_THROW(ClassDefinition classDefinitonTest(classid3,"Macarena","opis",
     classRegistry.getClassDefinition(classid).getBaseStats()
     ,classRegistry.getClassDefinition(classid).getStatGrowth()), std::invalid_argument);

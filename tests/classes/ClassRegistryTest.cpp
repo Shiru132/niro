@@ -13,7 +13,7 @@ TEST(ClassRegistryTest, GetClassDefinition /*Duplicates*/)
     auto classes = classLoader.loadFromFile(pathClasses);
     ClassRegistry classRegistry(classes);
     ClassId classidTest(1);
-    ClassId OORidTest(4);
+    ClassId OORidTest(8);
     const auto &getClassDefinition = classRegistry.getClassDefinition(classidTest);
 
     //GetClassDefinition

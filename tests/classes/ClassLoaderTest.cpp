@@ -12,7 +12,7 @@ TEST(ClassLoaderTest, LoadFromFileTest)
     ClassLoader classLoader;
     auto classes = classLoader.loadFromFile(pathClasses);
 
-    ASSERT_EQ(classes.size(), 3);
+    ASSERT_EQ(classes.size(), 7);
     const auto &Warrior = classes[0];
     EXPECT_EQ(Warrior.getName(), "Warrior");
     EXPECT_EQ(Warrior.getDescription(), "A strong melee fighter.");
