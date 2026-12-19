@@ -3,8 +3,8 @@
 #include <stdexcept>
 #include <string>
 
-#include "characters/Character.h"
-#include "classes/ClassDefinition.h"
+#include "Characters/Character.h"
+#include "Classes/ClassDefinition.h"
 // arrange // act //assert/
 class CharacterTest : public ::testing::Test
 {

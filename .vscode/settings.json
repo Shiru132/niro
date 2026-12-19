@@ -41,6 +41,7 @@
   "C_Cpp.default.includePath": [
     "${workspaceFolder}/include"
   ],
+  "editor.hover.sticky": false,
   "C_Cpp_Runner.includeSearch": [
     "*",
     "**/*"

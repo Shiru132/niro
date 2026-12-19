@@ -1,5 +1,5 @@
 #include <gtest/gtest.h>
-#include "core/Types.h"
+#include "Core/Types.h"
 
 TEST(TypesTest, ItemIdTest)
 {

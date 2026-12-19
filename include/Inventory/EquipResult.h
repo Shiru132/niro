@@ -1,6 +1,6 @@
 #include "Equipment.h"
-#include "core/Stats.h"
-#include "items/ItemRegistry.h"
+#include "Core/Stats.h"
+#include "Items/ItemRegistry.h"
 
 Stats equipmentResult (const std::unique_ptr<ItemInstance>& item , ItemRegistry& itemRegistry){
     // STF = statsFromDefinition

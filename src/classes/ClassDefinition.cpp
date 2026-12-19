@@ -1,7 +1,7 @@
-#include "classes/ClassDefinition.h"
+#include "Classes/ClassDefinition.h"
 
 #include "Core/Types.h"
-#include "classes/StatsCalculator.h"
+#include "Classes/StatsCalculator.h"
 
 #include <stdexcept>
 #include <vector>

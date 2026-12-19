@@ -1,12 +1,12 @@
-#include "inventory/Equipment.h"
+#include "Inventory/Equipment.h"
 
-#include "characters/Character.h"
-#include "core/IdGenerator.h"
-#include "core/Types.h"
-#include "inventory/Inventory.h"
-#include "items/ItemDefinition.h"
-#include "items/ItemInstance.h"
-#include "items/ItemLoader.h"
+#include "Characters/Character.h"
+#include "Core/IdGenerator.h"
+#include "Core/Types.h"
+#include "Inventory/Inventory.h"
+#include "Items/ItemDefinition.h"
+#include "Items/ItemInstance.h"
+#include "Items/ItemLoader.h"
 
 #include <gtest/gtest.h>
 

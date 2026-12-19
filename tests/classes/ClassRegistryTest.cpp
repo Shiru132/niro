@@ -2,8 +2,8 @@
 #include <string>
 #include <stdexcept>
 #include <nlohmann/json.hpp>
-#include "classes/ClassRegistry.h"
-#include "classes/ClassLoader.h"
+#include "Classes/ClassRegistry.h"
+#include "Classes/ClassLoader.h"
 
 
 TEST(ClassRegistryTest, GetClassDefinition /*Duplicates*/)

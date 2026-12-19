@@ -1,6 +1,6 @@
 #pragma once
 
-#include "items/ItemDefinition.h"
+#include "Items/ItemDefinition.h"
 #include <string>
 #include <memory>
 #include <vector>

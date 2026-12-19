@@ -1,6 +1,6 @@
 #pragma once
 
-#include "core/Stats.h"
+#include "Core/Stats.h"
 
 #include <stdexcept>
 

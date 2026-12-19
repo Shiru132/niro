@@ -1,8 +1,8 @@
-#include "inventory/Equipment.h"
+#include "Inventory/Equipment.h"
 
-#include "characters/Character.h"
-#include "classes/StatsCalculator.h"
-#include "inventory/EquipResult.h"
+#include "Characters/Character.h"
+#include "Classes/StatsCalculator.h"
+#include "Inventory/EquipResult.h"
 
 bool Equipment::isValidSlot(EquipmentSlot equipmentSlot) const
 {

@@ -1,8 +1,8 @@
 #pragma once
 
 #include <string>
-#include "core/Types.h"
-#include "items/ItemTypes.h"
+#include "Core/Types.h"
+#include "Items/ItemTypes.h"
 
 
 

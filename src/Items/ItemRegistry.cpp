@@ -1,4 +1,4 @@
-#include "items/ItemRegistry.h"
+#include "Items/ItemRegistry.h"
 ItemRegistry::ItemRegistry(const std::vector<ItemDefinition>&items){
     for (const ItemDefinition&itemDefiniton:items){
         add(itemDefiniton);

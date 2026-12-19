@@ -1,6 +1,6 @@
 #pragma once
 #include "Combat/Monster.h"
-#include "core/Types.h"
+#include "Core/Types.h"
 
 
 #include <unordered_map>

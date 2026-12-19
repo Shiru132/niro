@@ -1,10 +1,10 @@
 #include <gtest/gtest.h>
-#include "inventory/Inventory.h"
-#include "core/IdGenerator.h"
-#include "items/ItemDefinition.h"
-#include "items/ItemLoader.h"
-#include "items/ItemInstance.h"
-#include "core/Types.h"
+#include "Inventory/Inventory.h"
+#include "Core/IdGenerator.h"
+#include "Items/ItemDefinition.h"
+#include "Items/ItemLoader.h"
+#include "Items/ItemInstance.h"
+#include "Core/Types.h"
 #include <string>
 
 TEST(InventoryTest, TakeItemTest)

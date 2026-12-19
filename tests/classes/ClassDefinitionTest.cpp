@@ -1,9 +1,9 @@
 #include <gtest/gtest.h>
 #include <stdexcept>
-#include "core/Stats.h"
-#include "classes/ClassDefinition.h"
-#include "classes/ClassLoader.h"
-#include "classes/ClassRegistry.h"
+#include "Core/Stats.h"
+#include "Classes/ClassDefinition.h"
+#include "Classes/ClassLoader.h"
+#include "Classes/ClassRegistry.h"
 TEST(ClassDefinitionTest, GetStatsForLevelTest){
     std::string pathClasses = "data/Classes.json";
     ClassLoader classLoader;

@@ -1,7 +1,7 @@
 #pragma once
 #include "Inventory.h"
-#include "characters/Character.h"
-#include "items/ItemInstance.h"
+#include "Characters/Character.h"
+#include "Items/ItemInstance.h"
 
 #include <array>
 

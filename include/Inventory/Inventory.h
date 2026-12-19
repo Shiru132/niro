@@ -1,7 +1,7 @@
 #pragma once
 #include <vector>
-#include "items/ItemInstance.h"
-#include "items/ItemRegistry.h"
+#include "Items/ItemInstance.h"
+#include "Items/ItemRegistry.h"
 #include <memory>
 #include <cstddef>
 

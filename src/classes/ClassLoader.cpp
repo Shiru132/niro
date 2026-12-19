@@ -1,4 +1,4 @@
-#include "classes/ClassLoader.h"
+#include "Classes/ClassLoader.h"
 #include <stdexcept>
 #include <nlohmann/json.hpp>
 #include <fstream>

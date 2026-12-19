@@ -1,6 +1,6 @@
 #pragma once
-#include "core/Types.h"
-#include "core/Stats.h"
+#include "Core/Types.h"
+#include "Core/Stats.h"
 #include <string>
 
 class ClassDefinition

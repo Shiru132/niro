@@ -1,6 +1,6 @@
 #pragma once
-#include "classes/ClassDefinition.h"
-#include "core/Types.h"
+#include "Classes/ClassDefinition.h"
+#include "Core/Types.h"
 
 
 #include <unordered_map>

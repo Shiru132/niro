@@ -2,7 +2,7 @@
 #include <string>
 #include <stdexcept>
 #include <nlohmann/json.hpp>
-#include "classes/ClassLoader.h"
+#include "Classes/ClassLoader.h"
 
 TEST(ClassLoaderTest, LoadFromFileTest)
 {

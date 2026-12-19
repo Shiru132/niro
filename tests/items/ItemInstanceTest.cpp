@@ -1,7 +1,7 @@
 #include <gtest/gtest.h>
-#include "items/ItemInstance.h"
-#include "items/ItemDefinition.h"
-#include "core/IdGenerator.h"
+#include "Items/ItemInstance.h"
+#include "Items/ItemDefinition.h"
+#include "Core/IdGenerator.h"
 
 class ItemInstanceTest : public testing::Test
 {

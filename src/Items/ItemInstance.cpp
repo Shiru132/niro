@@ -1,4 +1,4 @@
-#include "items/ItemInstance.h"
+#include "Items/ItemInstance.h"
 #include <stdexcept>
 
 ItemInstance::ItemInstance(InstanceId  instanceId,  ItemId itemId, int upgradeLvl, int bonusDamage, int quantity) : instanceId(instanceId),

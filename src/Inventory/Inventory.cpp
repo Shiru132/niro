@@ -1,4 +1,4 @@
-#include "inventory/Inventory.h"
+#include "Inventory/Inventory.h"
 
 #include <algorithm>
 #include <stdexcept>

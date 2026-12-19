@@ -1,6 +1,6 @@
-#include "characters/Character.h"
-#include "classes/ClassDefinition.h"
-#include "core/Stats.h"
+#include "Characters/Character.h"
+#include "Classes/ClassDefinition.h"
+#include "Core/Stats.h"
 
 #include <stdexcept>
  std::string path = "data/Experience.json";

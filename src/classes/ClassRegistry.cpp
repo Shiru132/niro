@@ -1,4 +1,4 @@
-#include "classes/ClassRegistry.h"
+#include "Classes/ClassRegistry.h"
 #include <stdexcept>
 ClassRegistry::ClassRegistry(const std::vector<ClassDefinition> &classs)
 {

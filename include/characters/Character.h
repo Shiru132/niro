@@ -1,8 +1,8 @@
 #pragma once
-#include "../core/Stats.h"
-#include "../core/Types.h"
+#include "../Core/Stats.h"
+#include "../Core/Types.h"
 #include "ExpCalculator.h"
-#include "classes/ClassDefinition.h"
+#include "Classes/ClassDefinition.h"
 
 
 

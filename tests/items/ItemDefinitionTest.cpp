@@ -1,5 +1,5 @@
 #include <gtest/gtest.h>
-#include "items/ItemDefinition.h"
+#include "Items/ItemDefinition.h"
 
 TEST(ItemDefinitionTest, ConstructorTest)
 {

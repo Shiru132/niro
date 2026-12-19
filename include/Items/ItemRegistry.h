@@ -1,7 +1,7 @@
 #pragma once
 #include <unordered_map>
 #include <string>
-#include "core/Types.h"
+#include "Core/Types.h"
 #include "ItemDefinition.h"
 class ItemRegistry
 {

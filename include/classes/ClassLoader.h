@@ -1,6 +1,6 @@
 #pragma once
 
-#include "classes/ClassDefinition.h"
+#include "Classes/ClassDefinition.h"
 #include <string>
 #include <memory>
 #include <vector>

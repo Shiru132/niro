@@ -1,6 +1,6 @@
-#include "characters/ExpCalculator.h"
+#include "Characters/ExpCalculator.h"
 
-#include "characters/Character.h"
+#include "Characters/Character.h"
 
 #include <fstream>
 #include <map>

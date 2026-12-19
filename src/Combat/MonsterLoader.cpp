@@ -24,10 +24,10 @@ std::vector<Monster> MonsterLoader::loadFromFile(const std::string& path)
         std::string description = oneMonster.at("description");
         int lvl = oneMonster.at("level");
         int maxHp = oneMonster.at("hp");
-        int damage = oneMonster.at("hp");
-        int defense = oneMonster.at("hp");
-        int expReward = oneMonster.at("hp");
-        int goldReward = oneMonster.at("hp");
+        int damage = oneMonster.at("damage");
+        int defense = oneMonster.at("defense");
+        int expReward = oneMonster.at("experienceReward");
+        int goldReward = oneMonster.at("goldReward");
 
         MonsterId constructorClassId(monsterId);
         Monster monster(constructorClassId, name, description, lvl, maxHp, damage, defense, expReward,

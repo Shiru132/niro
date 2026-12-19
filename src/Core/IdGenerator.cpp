@@ -1,4 +1,4 @@
-#include "core/IdGenerator.h"
+#include "Core/IdGenerator.h"
 
 int IdGenerator::instanceGeneratedId=1;
 int IdGenerator::characterGeneratedId=1;
