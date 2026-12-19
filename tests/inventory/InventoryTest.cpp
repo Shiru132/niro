@@ -1,11 +1,16 @@
-#include <gtest/gtest.h>
 #include "Inventory/Inventory.h"
+
 #include "Core/IdGenerator.h"
-#include "Items/ItemDefinition.h"
-#include "Items/ItemLoader.h"
-#include "Items/ItemInstance.h"
 #include "Core/Types.h"
+#include "Items/ItemDefinition.h"
+#include "Items/ItemInstance.h"
+#include "Items/ItemLoader.h"
+
+#include <cstddef>
+#include <gtest/gtest.h>
+#include <stdexcept>
 #include <string>
+
 
 TEST(InventoryTest, TakeItemTest)
 {
@@ -15,7 +20,7 @@ TEST(InventoryTest, TakeItemTest)
     ItemRegistry itemRegistry(items);
 
     Inventory inventory;
-    IdGenerator &generator = IdGenerator::getInstance();
+    IdGenerator& generator = IdGenerator::getInstance();
     InstanceId instanceId(generator.generateInstanceId());
     ItemId itemId(1001);
     InstanceId instanceId2(generator.generateInstanceId());
@@ -40,7 +45,7 @@ TEST(InvnetoryTest, DeleteItemTest)
     ItemRegistry itemRegistry(items);
 
     Inventory inventory;
-    IdGenerator &generator = IdGenerator::getInstance();
+    IdGenerator& generator = IdGenerator::getInstance();
     InstanceId instanceId(generator.generateInstanceId());
     ItemId itemId(1001);
     InstanceId instanceId2(generator.generateInstanceId());
@@ -50,4 +55,22 @@ TEST(InvnetoryTest, DeleteItemTest)
     inventory.addItem(std::move(itemInstance), itemRegistry);
     EXPECT_EQ(inventory.deleteItem(instanceId), true);
     EXPECT_NE(inventory.deleteItem(instanceId2), true);
+}
+TEST(InvnetoryTest, InventoryOverflow)
+{
+    std::string path = "data/Items.json";
+    ItemLoader itemLoader;
+    auto items = itemLoader.loadFromFile(path);
+    ItemRegistry itemRegistry(items);
+
+    Inventory inventory;
+    IdGenerator& generator = IdGenerator::getInstance();
+    InstanceId instanceId(generator.generateInstanceId());
+    ItemId itemId(1005);
+
+    ItemId itemId2(1002);
+
+    auto itemInstance = std::make_unique<ItemInstance>(instanceId, itemId, 0, 0, 1000);
+
+    ASSERT_THROW(inventory.addItem(std::move(itemInstance), itemRegistry);, std::invalid_argument);
 }
