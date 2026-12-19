@@ -52,10 +52,10 @@
 #include "Classes/ClassDefinition.h"
 #include "Classes/ClassLoader.h"
 #include "Classes/ClassRegistry.h"
-#include "Characters/Character.h"
-#include "Combat/Monster.h"
-#include "Combat/MonsterLoader.h"
-#include "Combat/MonsterRegistry.h" 
+// #include "Characters/Character.h"
+// #include "Combat/Monster.h"
+// #include "Combat/MonsterLoader.h"
+// #include "Combat/MonsterRegistry.h" 
 
 #include <iostream>
 

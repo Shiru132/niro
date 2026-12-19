@@ -13,6 +13,7 @@
 TEST(EquipmentTest, EquipmentStatsTest)
 {
     // arrange
+    ExpTable expTable;
     CharacterId characterId{1};
     ClassId classId{1};
     const std::string name{"Testowa"};
@@ -23,7 +24,7 @@ TEST(EquipmentTest, EquipmentStatsTest)
     ItemLoader itemLoader;
     auto items = itemLoader.loadFromFile(path);
     ItemRegistry itemRegistry(items);
-    Character character(characterId, classDefinition, name);
+    Character character(characterId, classDefinition, name,expTable);
 
     Inventory inventory;
     IdGenerator& generator = IdGenerator::getInstance();

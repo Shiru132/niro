@@ -12,6 +12,7 @@ protected:
     //arrange
     CharacterId characterId{1};
     ClassId classId{1};
+    ExpTable expTable;
     const std::string name{"Testowa"};
     const Stats baseStats{100, 50, 20, 10};
     const Stats statGrowth{10, 5, 4, 2};
@@ -22,7 +23,7 @@ protected:
 TEST_F(CharacterTest, KeepsIdentityAndStartsWithBaseStats)
 {
     // act
-    Character character(characterId, classDefinition, name);
+    Character character(characterId, classDefinition, name, expTable);
 
     // assert
     EXPECT_EQ(character.getCharacterId(), characterId);
@@ -39,14 +40,14 @@ TEST_F(CharacterTest, RejectsEmptyName)
 
   
     EXPECT_THROW(
-        Character characterWithEmptyName(characterId, classDefinition, emptyName),
+        Character characterWithEmptyName(characterId, classDefinition, emptyName, expTable),
         std::invalid_argument);
 }
 
 TEST_F(CharacterTest, LevelsUpAfterReceivingExperience)
 {
   
-    Character character(characterId, classDefinition, name);
+    Character character(characterId, classDefinition, name,expTable);
 
     
     character.addExperience(5000);
@@ -59,7 +60,7 @@ TEST_F(CharacterTest, LevelsUpAfterReceivingExperience)
 TEST_F(CharacterTest, RecalculatesStatsAfterLevelUp)
 {
  
-    Character character(characterId, classDefinition, name);
+    Character character(characterId, classDefinition, name,expTable);
 
     
     character.addExperience(5000);
