@@ -3,14 +3,10 @@
 #include "Core/Stats.h"
 
 #include <stdexcept>
- std::string path = "data/Experience.json";
-ExperienceChecker experienceChecker;
-std::map<int, int> requiredExp = experienceChecker.loadFromFileExp(path);
 
-
-Character::Character(CharacterId characterId, const ClassDefinition& classDefinition, const std::string& name)
+Character::Character(CharacterId characterId, const ClassDefinition& classDefinition, const std::string& name, const ExpTable&exptable)
     : characterId(characterId), classId(classDefinition.getClassId()), classDefinition(classDefinition), name(name),
-      stats(classDefinition.getStatsForLevel(1)), actualHp(stats.maxHp), actualMana(stats.maxMana)
+      stats(classDefinition.getStatsForLevel(1)), actualHp(stats.maxHp), actualMana(stats.maxMana), expTable(exptable)
 {
     if (characterId.getCharacterId() < 0)
     {
@@ -30,7 +26,8 @@ Character::Character(CharacterId characterId, const ClassDefinition& classDefini
     }
 };
 void Character::lvlUpChecker(){
-        while ((lvl < Maxlvl) && experience >= requiredExp[lvl + 1])
+    
+        while ((lvl < Maxlvl) && experience >= expTable.requiredExpTest()[lvl + 1])
         {
             levelUp();
         }

@@ -41,23 +41,24 @@
 //     GameMenu(hero.get(), monster);
 // }
 
-#include "core/IdGenerator.h"
-#include "items/ItemDefinition.h"
-#include "items/ItemInstance.h"
-#include "core/Types.h"
-#include "items/ItemLoader.h"
-#include "items/ItemRegistry.h"
+#include "Core/IdGenerator.h"
+#include "Items/ItemDefinition.h"
+#include "Items/ItemInstance.h"
+#include "Core/Types.h"
+#include "Items/ItemLoader.h"
+#include "Items/ItemRegistry.h"
 #include <string>
-#include "inventory/Inventory.h"
-#include "classes/ClassDefinition.h"
-#include "classes/ClassLoader.h"
-#include "classes/ClassRegistry.h"
-#include "characters/Character.h"
-#include "combat/Monster.h"
-#include "combat/MonsterLoader.h"
-#include "combat/MonsterRegistry.h" 
+#include "Inventory/Inventory.h"
+#include "Classes/ClassDefinition.h"
+#include "Classes/ClassLoader.h"
+#include "Classes/ClassRegistry.h"
+#include "Characters/Character.h"
+#include "Combat/Monster.h"
+#include "Combat/MonsterLoader.h"
+#include "Combat/MonsterRegistry.h" 
 
 #include <iostream>
+
 
 int main()
 {

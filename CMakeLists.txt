@@ -28,21 +28,21 @@ FetchContent_MakeAvailable(GoogleTest)
 
 # Core library
 add_library(NiroCore
-    src/core/IdGenerator.cpp
-    src/items/ItemInstance.cpp
-    src/items/ItemDefinition.cpp
-    src/items/ItemLoader.cpp
-    src/items/ItemRegistry.cpp
-    src/inventory/Inventory.cpp
-    src/inventory/Equipment.cpp
-    src/classes/ClassDefinition.cpp
-    src/classes/ClassLoader.cpp
-    src/classes/ClassRegistry.cpp
-    src/characters/Character.cpp
-    src/characters/ExpCalculator.cpp
-    src/combat/Monster.cpp
-    src/combat/MonsterLoader.cpp
-    src/combat/MonsterRegistry.cpp
+    src/Core/IdGenerator.cpp
+    src/Items/ItemInstance.cpp
+    src/Items/ItemDefinition.cpp
+    src/Items/ItemLoader.cpp
+    src/Items/ItemRegistry.cpp
+    src/Inventory/Inventory.cpp
+    src/Inventory/Equipment.cpp
+    src/Classes/ClassDefinition.cpp
+    src/Classes/ClassLoader.cpp
+    src/Classes/ClassRegistry.cpp
+    src/Characters/Character.cpp
+    src/Characters/ExpCalculator.cpp
+    src/Combat/Monster.cpp
+    src/Combat/MonsterLoader.cpp
+    src/Combat/MonsterRegistry.cpp
 )
 
 target_include_directories(NiroCore PUBLIC include)

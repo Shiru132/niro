@@ -21,6 +21,7 @@ private:
     Stats stats;
     int actualHp;
     int actualMana;
+    ExpTable expTable;
     void levelUp()
     {
         lvl++;
@@ -29,7 +30,7 @@ private:
     }
 
 public:
-    Character(CharacterId characterId, const ClassDefinition& classDefinition, const std::string& name);
+    Character(CharacterId characterId, const ClassDefinition& classDefinition, const std::string& name, const ExpTable &expTable);
 
     void recalculateStatsEQ(const Stats& equipmentBonus, bool resultEQ);
     CharacterId getCharacterId() const
