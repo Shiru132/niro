@@ -10,7 +10,7 @@ A simple text-based RPG in C++17. I'm making it to learn C++, OOP and how to put
 
 ### Polski
 
-Przebudowuję cały projekt na osobne moduły (`Core`, `Items`, `Inventory`, `Characters`, `Combat`, `Game`, `Database`), bo w starej wersji wszystko było trochę wrzucone do jednego worka. Puste pliki w nowych folderach to tylko szkielet, który dopiero zapełniam.
+Przebudowuję cały projekt na osobne moduły (`Core`, `Items`, `Inventory`, `Characters`, `Monsters`, `Game`, `Database`), bo w starej wersji wszystko było trochę wrzucone do jednego worka. Puste pliki w nowych folderach to tylko szkielet, który dopiero zapełniam.
 
 Co chcę osiągnąć:
 
@@ -22,7 +22,7 @@ Co chcę osiągnąć:
 
 ### English
 
-I'm splitting the whole project into separate modules (`Core`, `Items`, `Inventory`, `Characters`, `Combat`, `Game`, `Database`), because in the old version everything was kind of thrown into one pile. The empty files in the new folders are just a skeleton that I'm slowly filling in.
+I'm splitting the whole project into separate modules (`Core`, `Items`, `Inventory`, `Characters`, `Monsters`, `Game`, `Database`), because in the old version everything was kind of thrown into one pile. The empty files in the new folders are just a skeleton that I'm slowly filling in.
 
 What I'm aiming for:
 
@@ -41,7 +41,7 @@ What I'm aiming for:
 - [x] Items (definicje, egzemplarze, rejestr)
 - [x] Inventory i ekwipunek (przedmioty stackowane i unikalne)
 - [ ] Characters (staty liczone z założonych przedmiotów)
-- [ ] Combat (walka oddzielona od konsoli)
+- [ ] Monsters (potwory i walka oddzielone od konsoli)
 - [ ] Repository (najpierw w pamięci, potem PostgreSQL)
 - [ ] Prosty klient-serwer
 

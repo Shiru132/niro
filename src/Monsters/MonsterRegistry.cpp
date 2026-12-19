@@ -1,4 +1,4 @@
-#include "Combat/MonsterRegistry.h"
+#include "Monsters/MonsterRegistry.h"
 #include <stdexcept>
 MonsterRegistry::MonsterRegistry(const std::vector<Monster> &monsters)
 {

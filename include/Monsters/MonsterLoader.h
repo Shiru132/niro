@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Combat/Monster.h"
+#include "Monsters/Monster.h"
 #include <string>
 
 #include <vector>

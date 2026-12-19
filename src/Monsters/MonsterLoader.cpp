@@ -1,4 +1,4 @@
-#include "Combat/MonsterLoader.h"
+#include "Monsters/MonsterLoader.h"
 
 #include <fstream>
 #include <iostream>

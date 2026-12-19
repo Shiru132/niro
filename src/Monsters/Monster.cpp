@@ -1,4 +1,4 @@
-#include "Combat/Monster.h"
+#include "Monsters/Monster.h"
 
 #include "Core/Types.h"
 

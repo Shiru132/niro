@@ -40,9 +40,9 @@ add_library(NiroCore
     src/Classes/ClassRegistry.cpp
     src/Characters/Character.cpp
     src/Characters/ExpCalculator.cpp
-    src/Combat/Monster.cpp
-    src/Combat/MonsterLoader.cpp
-    src/Combat/MonsterRegistry.cpp
+    src/Monsters/Monster.cpp
+    src/Monsters/MonsterLoader.cpp
+    src/Monsters/MonsterRegistry.cpp
 )
 
 target_include_directories(NiroCore PUBLIC include)

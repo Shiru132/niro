@@ -11,7 +11,7 @@
 // #include "include/Warrior.h"
 // #include "include/Mage.h"
 // #include "include/Archer.h"
-// #include "include/CombatSystem.h"
+// #include "Monsters/CombatEngine.h"
 // #include "include/Items.h"
 // #include "include/Inventory.h"
 
@@ -53,9 +53,9 @@
 #include "Classes/ClassLoader.h"
 #include "Classes/ClassRegistry.h"
 // #include "Characters/Character.h"
-// #include "Combat/Monster.h"
-// #include "Combat/MonsterLoader.h"
-// #include "Combat/MonsterRegistry.h" 
+// #include "Monsters/Monster.h"
+// #include "Monsters/MonsterLoader.h"
+// #include "Monsters/MonsterRegistry.h" 
 
 #include <iostream>
 
