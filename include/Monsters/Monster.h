@@ -5,8 +5,10 @@
 #include "../Items/ItemInstance.h"
 #include "Core/Types.h"
 
+#include "Combat/Battler.h"
 
-class Monster {
+
+class Monster:public Battler {
     private:
     MonsterId monsterId;
     std::string name;
@@ -24,14 +26,26 @@ class Monster {
     public:
     Monster(MonsterId monsterId,std::string name,std::string description,int lvl,int maxHp, int damage, int defense, int expReward, int goldReward);
     MonsterId getMonsterId() const { return monsterId; }
-    std::string getName() const { return name; }    
+    
     std::string getDescription() const { return description; }
+    void takeDmgMonster(int amount){
+        actualHp-=amount;
+    }
+    const std::string &getName()const {return name;}
+    int getMaxHp() const {return maxHp;}
+    int getActualHp()const{return actualHp;}
     int getLvl() const { return lvl; }
-    int getMaxHp() const { return maxHp; }
-    int getActualHp() const { return actualHp; }
     int getDamage() const { return damage; }
     int getDefense() const { return defense; }
     int getExpReward() const { return expReward; }
     int getGoldReward() const { return goldReward; }
+    //Combat Battler
+    int getActualHpBattler()const override{return getActualHp();}
+    void takeDamage(int amount) override;
+    int getMaxHpBattler() const override {return getMaxHp();}
+    const std::string& getNameBattler() const override {return getName();}
+    int getDamageBattler()const override{return getDamage();}
+    int getDefenseBattler()const override{return getDefense();}
+    
     
 };  

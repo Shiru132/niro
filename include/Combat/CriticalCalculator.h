@@ -1,0 +1,4 @@
+
+namespace combat{
+void criticalCalculator();
+}

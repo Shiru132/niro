@@ -1,13 +1,17 @@
 #pragma once
-#include "../Core/Stats.h"
-#include "../Core/Types.h"
-#include "ExpCalculator.h"
+#include "Core/Stats.h"
+#include "Core/Types.h"
 #include "Classes/ClassDefinition.h"
+#include "ExpCalculator.h"
+
+
+#include "Combat/Battler.h"
 
 
 
 
-class Character
+
+class Character : public Battler
 {
 private:
     CharacterId characterId;
@@ -33,38 +37,20 @@ public:
     Character(CharacterId characterId, const ClassDefinition& classDefinition, const std::string& name, const ExpTable &expTable);
 
     void recalculateStatsEQ(const Stats& equipmentBonus, bool resultEQ);
-    CharacterId getCharacterId() const
-    {
-        return characterId;
+    void takeDMG(int amount){
+        actualHp-=amount;
     }
-    ClassId getClassId() const
-    {
-        return classId;
-    }
-    const std::string& getName() const
-    {
-        return name;
-    }
-    int getLvl() const
-    {
-        return lvl;
-    }
-    const Stats& getStats() const
-    {
-        return stats;
-    }
-    int getActualHp() const
-    {
-        return actualHp;
-    }
-    int getActualMana() const
-    {
-        return actualMana;
-    }
-    int getExperience() const
-    {
-        return experience;
-    }
+    
+    CharacterId getCharacterId() const {return characterId;}
+    ClassId getClassId() const{return classId;}
+    const std::string& getName() const {return name;}
+    int getActualHp()const {return actualHp;}
+    int getMaxHp() const {return stats.maxHp;}
+    int getLvl() const{return lvl;}
+    const Stats& getStats() const{return stats;}
+    
+    int getActualMana() const{return actualMana;}
+    int getExperience() const{return experience;}
     void addExperience(int experience)
     {
         if (experience < 0)
@@ -75,5 +61,14 @@ public:
         lvlUpChecker();
     }
     void lvlUpChecker();
-    
+
+    //combat battler
+    int getActualHpBattler()const override{return getActualHp();}
+    void takeDamage(int amount) override;
+    int getMaxHpBattler() const override {return getMaxHp();}
+    const std::string& getNameBattler() const override {return getName();}
+    int getDamageBattler()const override{return stats.Damage;}
+    int getDefenseBattler()const override{return stats.Defense;}
 };
+
+

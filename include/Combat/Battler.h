@@ -1,0 +1,31 @@
+
+#pragma once
+#include <string>
+
+
+class Character;
+class Monster;
+
+class Battler{
+private:
+
+
+public:
+    virtual int getActualHpBattler() const = 0;
+    virtual void takeDamage(int amount) = 0;
+    virtual int getMaxHpBattler() const = 0;
+    virtual const std::string& getNameBattler() const = 0;
+
+    virtual ~Battler() = default;
+    bool isAlive() const {
+    return getActualHpBattler() > 0;
+    }
+
+    bool isDead() const {
+    return !isAlive();
+    }
+    virtual int getDamageBattler() const = 0;
+    virtual int getDefenseBattler() const = 0;
+
+};
+

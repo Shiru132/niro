@@ -43,6 +43,8 @@ add_library(NiroCore
     src/Monsters/Monster.cpp
     src/Monsters/MonsterLoader.cpp
     src/Monsters/MonsterRegistry.cpp
+    src/Combat/CombatSystem.cpp
+    src/combat/Battler.cpp
 )
 
 target_include_directories(NiroCore PUBLIC include)

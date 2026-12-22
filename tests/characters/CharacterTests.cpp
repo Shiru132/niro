@@ -5,6 +5,7 @@
 
 #include "Characters/Character.h"
 #include "Classes/ClassDefinition.h"
+#include "Combat/Battler.h"
 // arrange // act //assert/
 class CharacterTest : public ::testing::Test
 {

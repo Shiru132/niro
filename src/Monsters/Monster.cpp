@@ -4,9 +4,10 @@
 
 #include <stdexcept>
 
+
 Monster::Monster(MonsterId monsterId, std::string name, std::string description,int lvl, int maxHp, int damage, int defense,
                  int expReward, int goldReward)
-    : monsterId(monsterId), description(std::move(description)),lvl(lvl), maxHp(maxHp), damage(damage),
+    : monsterId(monsterId), description(std::move(description)),lvl(lvl), maxHp(maxHp),actualHp(maxHp), damage(damage),
       defense(defense), expReward(expReward), goldReward(goldReward)
 {
     if(monsterId.getMonsterId()<=0){
@@ -23,4 +24,11 @@ Monster::Monster(MonsterId monsterId, std::string name, std::string description,
         throw std::invalid_argument("intowe argumenty w monster nie moga byc ujemne");
     }
     
+}
+void Monster::takeDamage(int amount)
+{
+    if (amount <= 0)
+        return;
+
+    actualHp = std::max(0, actualHp - amount);
 }

@@ -47,3 +47,10 @@ void Character::recalculateStatsEQ(const Stats &equipmentBonus, bool resultEQ){
         this->stats.maxMana -= equipmentBonus.maxMana;
     }
 }
+void Character::takeDamage(int amount)
+{
+    if (amount <= 0)
+        return;
+
+    actualHp = std::max(0, actualHp - amount);
+}
