@@ -17,7 +17,7 @@ private:
     CharacterId characterId;
     ClassId classId;
     ClassDefinition classDefinition;
-
+    int gold =0;
     std::string name;
     int experience = 0;
     int lvl = 1;
@@ -60,6 +60,15 @@ public:
         this->experience += experience;
         lvlUpChecker();
     }
+    void addGold(int gold)
+    {
+        if (gold < 0)
+        {
+            return;
+        }
+        this->gold += gold;
+        lvlUpChecker();
+    }
     void lvlUpChecker();
 
     //combat battler
@@ -69,6 +78,7 @@ public:
     const std::string& getNameBattler() const override {return getName();}
     int getDamageBattler()const override{return stats.Damage;}
     int getDefenseBattler()const override{return stats.Defense;}
+    bool isPlayer()const override{return true;}
 };
 
 

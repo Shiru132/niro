@@ -46,6 +46,9 @@ class Monster:public Battler {
     const std::string& getNameBattler() const override {return getName();}
     int getDamageBattler()const override{return getDamage();}
     int getDefenseBattler()const override{return getDefense();}
+    bool isPlayer()const override{return false;}
+    int getExpRewardBattler() const override { return getExpReward(); }
+    int getGoldRewardBattler() const override { return getGoldReward(); }
     
     
 };  

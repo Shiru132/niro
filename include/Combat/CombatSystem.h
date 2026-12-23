@@ -1,4 +1,5 @@
 //Koordynowanie całego procesu walki
+#pragma once
 #include "Battler.h"
 class CombatSystem{
     private:
@@ -10,8 +11,6 @@ class CombatSystem{
     public:
     int showEnemyHp();
     int showCharacterHp();
-    void BattleTurn();
-    
     int attack(Battler &attacker, Battler &target);
 
 };

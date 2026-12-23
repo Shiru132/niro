@@ -26,6 +26,9 @@ public:
     }
     virtual int getDamageBattler() const = 0;
     virtual int getDefenseBattler() const = 0;
+    virtual bool isPlayer()const =0;
+    virtual int getExpRewardBattler() const { return 0; }
+    virtual int getGoldRewardBattler() const { return 0; }
 
 };
 

@@ -7,91 +7,135 @@
 #include "Classes/ClassRegistry.h"
 #include "Characters/Character.h"
 #include "Monsters/Monster.h"
-#include "Combat/CombatSystem.h"
+#include "Combat/CombatSession.h"
+
+void runCombat(const std::string& title, Battler& first, Battler& second)
+{
+    std::cout << "\n====================================\n";
+    std::cout << title << "\n";
+    std::cout << "====================================\n";
+
+    CombatSession session(first, second);
+
+    session.start();
+
+    int turn = 0;
+    constexpr int MAX_TURNS = 1000;
+
+    while (
+        session.getState() == CombatState::FirstBattlerTurn ||
+        session.getState() == CombatState::SecondBattlerTurn
+    )
+    {
+        bool firstTurn =
+            session.getState() == CombatState::FirstBattlerTurn;
+
+        Battler& attacker = firstTurn ? first : second;
+        Battler& target = firstTurn ? second : first;
+
+        int hpBefore = target.getActualHpBattler();
+
+        std::cout << "\n[" << ++turn << "] "
+                  << attacker.getNameBattler()
+                  << " attacks "
+                  << target.getNameBattler() << '\n';
+
+        session.performTurn();
+
+        int damage = hpBefore - target.getActualHpBattler();
+
+        std::cout << "Damage dealt: " << damage << '\n';
+
+        std::cout << first.getNameBattler()
+                  << " HP: " << first.getActualHpBattler() << '\n';
+
+        std::cout << second.getNameBattler()
+                  << " HP: " << second.getActualHpBattler() << '\n';
+
+        if (turn >= MAX_TURNS)
+        {
+            std::cout << "Combat exceeded turn limit!\n";
+            return;
+        }
+    }
+
+    auto result = session.getResult();
+
+    std::cout << "\n========== COMBAT RESULT ==========\n";
+
+    if (result.winnerName.empty())
+    {
+        std::cout << "Combat did not produce a result.\n";
+        return;
+    }
+
+    std::cout << "Winner: " << result.winnerName << '\n';
+    std::cout << "Gold reward: " << result.gold << '\n';
+    std::cout << "Experience reward: " << result.experience << '\n';
+
+    std::cout << "===================================\n";
+}
 
 int main()
 {
     try
     {
-      
+        // Load classes
         ClassLoader classLoader;
         auto classes = classLoader.loadFromFile("data/Classes.json");
         ClassRegistry classRegistry(classes);
 
-        ClassId classId(1);
-        CharacterId characterId(1);
+        ExpTable expTable;
 
+        ClassId classId(1);
         const auto& warriorClass =
             classRegistry.getClassDefinition(classId);
 
-        ExpTable expTable;
-
+        // PvM Character
         Character hero(
-            characterId,
+            CharacterId(1),
             warriorClass,
             "Test Hero",
             expTable
         );
 
-       
-        MonsterId monsterId(1);
-
-        Monster monster(
-            monsterId,
+        // PvM Monster
+        Monster goblin(
+            MonsterId(1),
             "Training Goblin",
             "Monster created for combat testing",
             1,
-            100,
-            15,
+            30,
+            8,
             5,
-            10,
-            5
+            120,
+            60
         );
 
-       
-        CombatSystem combatSystem;
+        // PvP Characters
+        Character playerOne(
+            CharacterId(2),
+            warriorClass,
+            "Player One",
+            expTable
+        );
 
-        std::cout << "===== COMBAT TEST =====\n\n";
+        Character playerTwo(
+            CharacterId(3),
+            warriorClass,
+            "Player Two",
+            expTable
+        );
 
-        std::cout << hero.getNameBattler()
-                  << " HP: " << hero.getActualHpBattler() << "\n";
+        // PvM
+        runCombat("PVM TEST", hero, goblin);
 
-        std::cout << monster.getNameBattler()
-                  << " HP: " << monster.getActualHpBattler() << "\n";
-
-       
-        std::cout << "\n===== PLAYER ATTACK =====\n";
-
-        int damage = combatSystem.attack(hero, monster);
-
-        std::cout << hero.getNameBattler()
-                  << " dealt " << damage << " damage!\n";
-
-        std::cout << monster.getNameBattler()
-                  << " HP: " << monster.getActualHpBattler() << "\n";
-
-        std::cout << "\n===== MONSTER ATTACK =====\n";
-
-        if (monster.isAlive())
-        {
-            int retaliation = combatSystem.attack(monster, hero);
-
-            std::cout << monster.getNameBattler()
-                      << " dealt " << retaliation << " damage!\n";
-        }
-        else
-        {
-            std::cout << "Monster is dead. Cannot attack.\n";
-        }
-
-        std::cout << hero.getNameBattler()
-                  << " HP: " << hero.getActualHpBattler() << "\n";
-
-        std::cout << "\n===== COMBAT END =====\n";
+        // PvP
+        runCombat("PVP TEST", playerOne, playerTwo);
     }
     catch (const std::exception& e)
     {
-        std::cerr << "Error: " << e.what() << '\n';
+        std::cerr << "ERROR: " << e.what() << '\n';
         return 1;
     }
 
