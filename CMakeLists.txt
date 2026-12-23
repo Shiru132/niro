@@ -83,7 +83,7 @@ target_link_libraries(Niro
         nlohmann_json::nlohmann_json
 )
 
-# Graphical first-version prototype. It depends on Core without changing it.
+
 add_executable(NiroPresentation
     apps/presentation/main.cpp
     src/Presentation/GameApp.cpp

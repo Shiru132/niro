@@ -9,6 +9,8 @@
 #include "Monsters/Monster.h"
 #include "Combat/CombatSession.h"
 
+//Test
+
 void runCombat(const std::string& title, Battler& first, Battler& second)
 {
     std::cout << "\n====================================\n";
