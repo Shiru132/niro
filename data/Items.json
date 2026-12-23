@@ -71,6 +71,18 @@
       "stackable": false,
       "value": 10000,
       "maxStack": 1
+    },
+    {
+      "id": 1007,
+      "name": "Miecz Otchłani",
+      "description": "Czarna klinga z czerwonym rdzeniem i srebrnym ostrzem.",
+      "type": "Weapon",
+      "damage": 40,
+      "defense": 5,
+      "hp": 0,
+      "stackable": false,
+      "value": 8000,
+      "maxStack": 1
     }
   ]
 }

@@ -1,0 +1,3 @@
+#define IDI_NIRO 101
+// Resource icon asset: niro-app-icon.ico.
+IDI_NIRO ICON "niro-app-icon.ico"
