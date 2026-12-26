@@ -53,22 +53,14 @@ int main()
         ClassLoader classLoader;
         const auto classes = classLoader.loadFromFile((root / "data" / "Classes.json").string());
         ClassRegistry classRegistry(classes);
-        const ClassDefinition& warrior = classRegistry.getClassDefinition(ClassId(1));
+        const ClassDefinition& klasa = classRegistry.getClassDefinition(ClassId(3));
 
         MonsterLoader monsterLoader;
         const auto monsters = monsterLoader.loadFromFile((root / "data" / "Monsters.json").string());
         MonsterRegistry monsterRegistry(monsters);
-        const Monster& goblinTemplate = monsterRegistry.getMonster(MonsterId(2001));
 
         ExpTable experienceTable;
-        Character player(CharacterId(1), warrior, "Forest Scout", experienceTable);
-        // The registry holds templates; this mutable copy is the live encounter.
-        Monster goblin(goblinTemplate.getMonsterId(), goblinTemplate.getName(),
-                       goblinTemplate.getDescription(), goblinTemplate.getLvl(),
-                       goblinTemplate.getMaxHp(), goblinTemplate.getDamage(),
-                       goblinTemplate.getDefense(), goblinTemplate.getExpReward(),
-                       goblinTemplate.getGoldReward());
-
+        Character player(CharacterId(1), klasa, "Forest Scout", experienceTable);
         ItemLoader itemLoader;
         const auto itemDefinitions = itemLoader.loadFromFile((root / "data" / "Items.json").string());
         ItemRegistry itemRegistry(itemDefinitions);
@@ -87,8 +79,8 @@ int main()
         }
         Equipment equipment;
 
-        GameController gameController(player);
-        Presentation::GameApp game(root / "Assets", player, goblin,
+        GameController gameController(player, inventory, itemRegistry);
+        Presentation::GameApp game(root / "Assets", player, monsterRegistry,
                                    gameController, inventory, equipment, itemRegistry);
         return game.run();
     }

@@ -2,10 +2,11 @@
 #include <string>
 #include <vector>
 #include <memory>
-#include "../Items/ItemInstance.h"
+
 #include "Core/Types.h"
 
 #include "Combat/Battler.h"
+
 
 
 class Monster:public Battler {
@@ -21,10 +22,11 @@ class Monster:public Battler {
     int expReward;
     int goldReward;
     
-    // std::vector<std::unique_ptr<ItemInstance>>dropList;
+    std::vector<DetailedDropList>dropList;
 
     public:
-    Monster(MonsterId monsterId,std::string name,std::string description,int lvl,int maxHp, int damage, int defense, int expReward, int goldReward);
+    Monster(MonsterId monsterId,std::string name,std::string description,int lvl,int maxHp,
+             int damage, int defense, int expReward, int goldReward,std::vector<DetailedDropList> drops );
     MonsterId getMonsterId() const { return monsterId; }
     
     std::string getDescription() const { return description; }
@@ -32,6 +34,9 @@ class Monster:public Battler {
         actualHp-=amount;
     }
     const std::string &getName()const {return name;}
+    const std::vector<DetailedDropList>&getDropListFromMonster()const{
+        return dropList;
+    }
     int getMaxHp() const {return maxHp;}
     int getActualHp()const{return actualHp;}
     int getLvl() const { return lvl; }
@@ -40,6 +45,7 @@ class Monster:public Battler {
     int getExpReward() const { return expReward; }
     int getGoldReward() const { return goldReward; }
     //Combat Battler
+    const std::vector<DetailedDropList>&getDropListFromMonsterBattler()const override {return getDropListFromMonster();}
     int getActualHpBattler()const override{return getActualHp();}
     void takeDamage(int amount) override;
     int getMaxHpBattler() const override {return getMaxHp();}

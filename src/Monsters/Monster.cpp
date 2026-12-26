@@ -6,9 +6,9 @@
 
 
 Monster::Monster(MonsterId monsterId, std::string name, std::string description,int lvl, int maxHp, int damage, int defense,
-                 int expReward, int goldReward)
+                 int expReward, int goldReward, std::vector<DetailedDropList> drops)
     : monsterId(monsterId), description(std::move(description)),lvl(lvl), maxHp(maxHp),actualHp(maxHp), damage(damage),
-      defense(defense), expReward(expReward), goldReward(goldReward)
+      defense(defense), expReward(expReward), goldReward(goldReward),dropList(std::move(drops))
 {
     if(monsterId.getMonsterId()<=0){
         throw std::out_of_range("Niepoprawne monsterId");

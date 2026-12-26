@@ -10,7 +10,6 @@ A small RPG in C++17 that I'm making to learn C++, OOP and how to organize a lar
 
 ### Polski
 
-- `Niro` — konsolowy program pokazujący podstawową walkę.
 - `NiroPresentation` — mała leśna mapa z graczem i goblinem.
 - Ruch klawiszami, kolizje z mapą i kamera podążająca za graczem.
 - Paski HP gracza i potwora.
@@ -20,7 +19,6 @@ A small RPG in C++17 that I'm making to learn C++, OOP and how to organize a lar
 
 ### English
 
-- `Niro` — a console program showing basic combat.
 - `NiroPresentation` — a small forest map with the player and a goblin.
 - Keyboard movement, map collisions and a camera that follows the player.
 - HP bars for the player and the monster.

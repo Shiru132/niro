@@ -1,50 +1,258 @@
 {
-  "monsters": [
-    {
-      "id": 2001,
-      "name": "Goblin",
-      "description": "A weak but aggressive creature.",
-      "level": 1,
-      "hp": 60,
-      "damage": 8,
-      "defense": 2,
-      "experienceReward": 25,
-      "goldReward": 10,
-      "dropTable": [
-        {
-          "itemId": 1005,
-          "dropChance": 0.35
-        },
-        {
-          "itemId": 1001,
-          "dropChance": 0.05
-        }
-      ]
-    },
-    {
-      "id": 2002,
-      "name": "Orc Warrior",
-      "description": "A powerful orc warrior.",
-      "level": 5,
-      "hp": 250,
-      "damage": 25,
-      "defense": 10,
-      "experienceReward": 120,
-      "goldReward": 75,
-      "dropTable": [
-        {
-          "itemId": 1005,
-          "dropChance": 0.65
-        },
-        {
-          "itemId": 1003,
-          "dropChance": 0.15
-        },
-        {
-          "itemId": 1004,
-          "dropChance": 0.1
-        }
-      ]
-    }
-  ]
+    "monsters":  [
+                     {
+                         "id":  2001,
+                         "name":  "Goblin",
+                         "description":  "A weak but aggressive creature.",
+                         "level":  1,
+                         "hp":  60,
+                         "damage":  8,
+                         "defense":  2,
+                         "experienceReward":  25,
+                         "goldReward":  10,
+                         "dropTable":  [
+                                           {
+                                               "itemId":  1005,
+                                               "dropChance":  0.99
+                                           },
+                                           {
+                                               "itemId":  1001,
+                                               "dropChance":  0.99
+                                           }
+                                       ]
+                     },
+                     {
+                         "id":  2002,
+                         "name":  "Orc Warrior",
+                         "description":  "A powerful orc warrior.",
+                         "level":  5,
+                         "hp":  250,
+                         "damage":  25,
+                         "defense":  10,
+                         "experienceReward":  120,
+                         "goldReward":  75,
+                         "dropTable":  [
+                                           {
+                                               "itemId":  1005,
+                                               "dropChance":  0.99
+                                           },
+                                           {
+                                               "itemId":  1003,
+                                               "dropChance":  0.99
+                                           },
+                                           {
+                                               "itemId":  1004,
+                                               "dropChance":  0.99
+                                           }
+                                       ]
+                     },
+                     {
+                         "id":  2003,
+                         "name":  "Ash Wolf",
+                         "description":  "A lean predator that hunts beneath the dark pines.",
+                         "level":  3,
+                         "hp":  115,
+                         "damage":  16,
+                         "defense":  5,
+                         "experienceReward":  5522222,
+                         "goldReward":  24,
+                         "dropTable":  [
+                                           {
+                                               "itemId":  1008,
+                                               "dropChance":  0.18
+                                           },
+                                           {
+                                               "itemId":  1023,
+                                               "dropChance":  0.08
+                                           }
+                                       ]
+                     },
+                     {
+                         "id":  2004,
+                         "name":  "Briar Witch",
+                         "description":  "A forest hexer wrapped in roots and crimson charms.",
+                         "level":  5,
+                         "hp":  190,
+                         "damage":  24,
+                         "defense":  8,
+                         "experienceReward":  105,
+                         "goldReward":  48,
+                         "dropTable":  [
+                                           {
+                                               "itemId":  1010,
+                                               "dropChance":  0.28
+                                           },
+                                           {
+                                               "itemId":  1013,
+                                               "dropChance":  0.12
+                                           },
+                                           {
+                                               "itemId":  1025,
+                                               "dropChance":  0.16
+                                           },
+                                           {
+                                               "itemId":  1031,
+                                               "dropChance":  0.28
+                                           }
+                                       ]
+                     },
+                     {
+                         "id":  2005,
+                         "name":  "Hollow Knight",
+                         "description":  "An empty suit of armor still guarding a forgotten path.",
+                         "level":  7,
+                         "hp":  310,
+                         "damage":  31,
+                         "defense":  16,
+                         "experienceReward":  180,
+                         "goldReward":  85,
+                         "dropTable":  [
+                                           {
+                                               "itemId":  1012,
+                                               "dropChance":  0.14
+                                           },
+                                           {
+                                               "itemId":  1015,
+                                               "dropChance":  0.06
+                                           },
+                                           {
+                                               "itemId":  1028,
+                                               "dropChance":  0.08
+                                           }
+                                       ]
+                     },
+                     {
+                         "id":  2006,
+                         "name":  "Mire Stalker",
+                         "description":  "A long-limbed hunter that waits in the flooded undergrowth.",
+                         "level":  6,
+                         "hp":  245,
+                         "damage":  29,
+                         "defense":  10,
+                         "experienceReward":  150,
+                         "goldReward":  66,
+                         "dropTable":  [
+                                           {
+                                               "itemId":  1021,
+                                               "dropChance":  0.2
+                                           },
+                                           {
+                                               "itemId":  1022,
+                                               "dropChance":  0.22
+                                           },
+                                           {
+                                               "itemId":  1029,
+                                               "dropChance":  0.05
+                                           }
+                                       ]
+                     },
+                     {
+                         "id":  2007,
+                         "name":  "Ember Drake",
+                         "description":  "A young drake with fire caught between its dark scales.",
+                         "level":  9,
+                         "hp":  420,
+                         "damage":  43,
+                         "defense":  20,
+                         "experienceReward":  280,
+                         "goldReward":  140,
+                         "dropTable":  [
+                                           {
+                                               "itemId":  1017,
+                                               "dropChance":  0.16
+                                           },
+                                           {
+                                               "itemId":  1019,
+                                               "dropChance":  0.1
+                                           },
+                                           {
+                                               "itemId":  1020,
+                                               "dropChance":  0.12
+                                           },
+                                           {
+                                               "itemId":  1032,
+                                               "dropChance":  0.18
+                                           }
+                                       ]
+                     },
+                     {
+                         "id":  2008,
+                         "name":  "Bloodroot Treant",
+                         "description":  "An ancient tree spirit grown around a wound of red sap.",
+                         "level":  10,
+                         "hp":  520,
+                         "damage":  39,
+                         "defense":  27,
+                         "experienceReward":  340,
+                         "goldReward":  170,
+                         "dropTable":  [
+                                           {
+                                               "itemId":  1013,
+                                               "dropChance":  0.18
+                                           },
+                                           {
+                                               "itemId":  1016,
+                                               "dropChance":  0.12
+                                           },
+                                           {
+                                               "itemId":  1030,
+                                               "dropChance":  0.04
+                                           }
+                                       ]
+                     },
+                     {
+                         "id":  2009,
+                         "name":  "Bell Wraith",
+                         "description":  "A pale spirit whose distant chime chills the forest air.",
+                         "level":  12,
+                         "hp":  390,
+                         "damage":  54,
+                         "defense":  18,
+                         "experienceReward":  410,
+                         "goldReward":  220,
+                         "dropTable":  [
+                                           {
+                                               "itemId":  1018,
+                                               "dropChance":  0.14
+                                           },
+                                           {
+                                               "itemId":  1020,
+                                               "dropChance":  0.18
+                                           },
+                                           {
+                                               "itemId":  1029,
+                                               "dropChance":  0.1
+                                           },
+                                           {
+                                               "itemId":  1033,
+                                               "dropChance":  0.22
+                                           }
+                                       ]
+                     },
+                     {
+                         "id":  2010,
+                         "name":  "Cave Troll",
+                         "description":  "A broad, scarred brute driven from its cave by fire.",
+                         "level":  14,
+                         "hp":  720,
+                         "damage":  62,
+                         "defense":  32,
+                         "experienceReward":  560,
+                         "goldReward":  310,
+                         "dropTable":  [
+                                           {
+                                               "itemId":  1011,
+                                               "dropChance":  0.24
+                                           },
+                                           {
+                                               "itemId":  1019,
+                                               "dropChance":  0.18
+                                           },
+                                           {
+                                               "itemId":  1026,
+                                               "dropChance":  0.05
+                                           }
+                                       ]
+                     }
+                 ]
 }

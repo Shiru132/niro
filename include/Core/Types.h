@@ -171,3 +171,8 @@ enum class CharacterClass
     test5,
     test6
 };
+
+struct DetailedDropList{
+    ItemId itemId;
+    float chance;
+};

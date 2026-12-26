@@ -38,9 +38,9 @@ constexpr std::array<SlotView, 4> slots{{
 EquipmentPanel::EquipmentPanel(Character& playerCharacter, Inventory& playerInventory,
                                Equipment& playerEquipment, ItemRegistry& itemRegistry,
                                const sf::Texture& equipmentPanelTexture,
-                               const sf::Texture& swordImage)
+                               const std::array<sf::Texture, 33>& icons)
     : player(playerCharacter), inventory(playerInventory), equipment(playerEquipment),
-      registry(itemRegistry), panelTexture(equipmentPanelTexture), swordTexture(swordImage)
+      registry(itemRegistry), panelTexture(equipmentPanelTexture), itemTextures(icons)
 {
 }
 
@@ -79,14 +79,16 @@ void EquipmentPanel::draw(sf::RenderWindow& window) const
         const ItemInstance* item = findEquipped(slot.type);
         if (item != nullptr)
         {
-            if (item->getItemId() == ItemId(1007))
+            const int iconIndex = item->getItemId().getItemId() - 1001;
+            if (iconIndex >= 0 && iconIndex < static_cast<int>(itemTextures.size()))
             {
-                sf::Sprite sword(swordTexture);
-                const sf::Vector2u iconSize = swordTexture.getSize();
+                const sf::Texture& iconTexture = itemTextures[static_cast<std::size_t>(iconIndex)];
+                sf::Sprite itemIcon(iconTexture);
+                const sf::Vector2u iconSize = iconTexture.getSize();
                 const float scale = 56.f / static_cast<float>(std::max(iconSize.x, iconSize.y));
-                sword.setScale({scale, scale});
-                sword.setPosition({slot.position.x + 25.f, slot.position.y + 34.f});
-                window.draw(sword);
+                itemIcon.setScale({scale, scale});
+                itemIcon.setPosition({slot.position.x + 25.f, slot.position.y + 34.f});
+                window.draw(itemIcon);
             }
             else
             {
@@ -107,7 +109,7 @@ void EquipmentPanel::draw(sf::RenderWindow& window) const
         }
     }
 
-    PixelFont::draw(window, "CLICK WEAPON TO UNEQUIP", {43.f, 470.f}, 1.5f,
+    PixelFont::draw(window, "CLICK A SLOT TO UNEQUIP", {43.f, 470.f}, 1.5f,
                     {222, 190, 180});
     PixelFont::draw(window, "C CLOSE", {58.f, 592.f}, 2.f, {255, 218, 112});
     if (hoveredItem != nullptr)
@@ -118,23 +120,29 @@ void EquipmentPanel::draw(sf::RenderWindow& window) const
 
 std::string EquipmentPanel::handleClick(sf::Vector2i position) const
 {
-    const bool clickedWeaponSlot = position.x >= 58 && position.x < 163 &&
-        position.y >= 228 && position.y < 328;
-    if (!clickedWeaponSlot)
+    for (const SlotView& slotView : slots)
     {
-        return {};
-    }
-    if (findEquipped(ItemType::Weapon) == nullptr)
-    {
-        return "WEAPON SLOT IS EMPTY";
-    }
+        const bool clickedSlot = position.x >= static_cast<int>(slotView.position.x) &&
+            position.x < static_cast<int>(slotView.position.x + 105.f) &&
+            position.y >= static_cast<int>(slotView.position.y) &&
+            position.y < static_cast<int>(slotView.position.y + 100.f);
+        if (!clickedSlot)
+        {
+            continue;
+        }
+        if (findEquipped(slotView.type) == nullptr)
+        {
+            return std::string(slotView.label) + " SLOT IS EMPTY";
+        }
 
-    EquipmentSlot slot = EquipmentSlot::Weapon;
-    if (equipment.unequipItem(slot, inventory, registry, player))
-    {
-        return "WEAPON UNEQUIPPED";
+        EquipmentSlot equipmentSlot = slotView.slot;
+        if (equipment.unequipItem(equipmentSlot, inventory, registry, player))
+        {
+            return std::string(slotView.label) + " UNEQUIPPED";
+        }
+        return "INVENTORY CANNOT HOLD ITEM";
     }
-    return "INVENTORY CANNOT HOLD ITEM";
+    return {};
 }
 
 const ItemInstance* EquipmentPanel::findEquipped(ItemType itemType) const

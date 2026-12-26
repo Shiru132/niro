@@ -1,6 +1,9 @@
 
 #pragma once
+#include <cstddef>
 #include <string>
+#include <vector>
+#include "Core/Types.h"
 
 
 class Character;
@@ -23,6 +26,11 @@ public:
 
     bool isDead() const {
     return !isAlive();
+    }
+    virtual const std::vector<DetailedDropList>& getDropListFromMonsterBattler() const
+    {
+        static const std::vector<DetailedDropList> noDrops;
+        return noDrops;
     }
     virtual int getDamageBattler() const = 0;
     virtual int getDefenseBattler() const = 0;

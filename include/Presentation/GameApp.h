@@ -6,6 +6,7 @@
 #include "Inventory/Inventory.h"
 #include "Items/ItemRegistry.h"
 #include "Monsters/Monster.h"
+#include "Monsters/MonsterRegistry.h"
 #include "Presentation/Animation/BobAnimation.h"
 #include "Presentation/Camera/FollowCamera.h"
 #include "Presentation/UI/CharacterStatsPanel.h"
@@ -14,8 +15,11 @@
 #include "Presentation/World/ForestMap.h"
 
 #include <SFML/Graphics.hpp>
+#include <SFML/System/Clock.hpp>
 
+#include <array>
 #include <filesystem>
+#include <memory>
 #include <string>
 
 /*
@@ -31,7 +35,7 @@ class GameApp
 public:
     GameApp(const std::filesystem::path& assetsDirectory,
             Character& player,
-            Monster& goblin,
+            const MonsterRegistry& monsterRegistry,
             GameController& gameController,
             Inventory& inventory,
             Equipment& equipment,
@@ -40,6 +44,15 @@ public:
     int run();
 
 private:
+    struct MonsterSpawn
+    {
+        int monsterId = 2001;
+        sf::Vector2f position{};
+        std::unique_ptr<Monster> monster;
+        sf::Clock respawnTimer;
+        bool waitingForRespawn = false;
+    };
+
     void processEvents();
     void update(float deltaSeconds);
     void render();
@@ -50,28 +63,29 @@ private:
     void drawHud();
     void handleMouseClick(sf::Vector2i position);
     void startNearbyFight();
+    void setStatus(std::string message);
 
     Character& player;
-    Monster& goblin;
+    const MonsterRegistry& monsterRegistry;
     GameController& gameController;
     sf::RenderWindow window;
     sf::Texture mapTexture;
-    sf::Texture playerTexture;
-    sf::Texture goblinTexture;
-    sf::Texture potionTexture;
-    sf::Texture abyssSwordTexture;
+    std::array<sf::Texture, 10> monsterTextures;
+    std::array<MonsterSpawn, 15> monsterSpawns;
+    std::array<sf::Texture, 7> classTextures;
+    std::array<sf::Texture, 33> itemTextures;
     sf::Texture equipmentPanelTexture;
     InventoryPanel inventoryPanel;
     EquipmentPanel equipmentPanel;
     CharacterStatsPanel statsPanel;
-    FollowCamera camera{{960.f, 540.f}};
+    FollowCamera camera{{1280.f, 720.f}};
     ForestMap forestMap;
     BobAnimation bobAnimation;
     sf::Clock frameClock;
     sf::Clock animationClock;
+    sf::Clock statusClock;
 
     sf::Vector2f playerPosition{620.f, 770.f};
-    sf::Vector2f goblinPosition{835.f, 560.f};
     bool playerMoving = false;
     bool inventoryOpen = false;
     bool equipmentOpen = false;

@@ -5,6 +5,8 @@
 
 #include <string>
 
+#include <SFML/Graphics/Sprite.hpp>
+
 /*
 Graphic and Draw Map etc functions AI Generated
 Graphic and Draw Map etc functions AI Generated
@@ -13,15 +15,21 @@ Graphic and Draw Map etc functions AI Generated
 
 namespace Presentation
 {
-CharacterStatsPanel::CharacterStatsPanel(const Character& playerCharacter)
-    : player(playerCharacter)
+CharacterStatsPanel::CharacterStatsPanel(const Character& playerCharacter,
+                                         const sf::Texture& equipmentPanelTexture)
+    : player(playerCharacter), panelTexture(equipmentPanelTexture)
 {
 }
 
 void CharacterStatsPanel::draw(sf::RenderWindow& window) const
 {
     const Stats& stats = player.getStats();
-    drawPanel(window, {430.f, 145.f}, {420.f, 395.f});
+    sf::Sprite panel(panelTexture);
+    const sf::Vector2u panelSize = panelTexture.getSize();
+    panel.setScale({420.f / static_cast<float>(panelSize.x),
+                    395.f / static_cast<float>(panelSize.y)});
+    panel.setPosition({430.f, 145.f});
+    window.draw(panel);
     PixelFont::draw(window, "CHARACTER STATS", {458.f, 170.f}, 3.f,
                     {238, 226, 190});
     PixelFont::draw(window, player.getName(), {458.f, 207.f}, 2.f,

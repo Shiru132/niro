@@ -39,10 +39,10 @@
       "name": "Archer",
       "description": "A ranged fighter with high precision.",
       "baseStats": {
-        "hp": 110,
+        "hp": 11110,
         "mana": 60,
-        "damage": 18,
-        "defense": 8
+        "damage": 1811,
+        "defense": 1118
       },
       "statGrowth": {
         "hp": 12,
